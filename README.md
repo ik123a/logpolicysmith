@@ -194,3 +194,13 @@ function parseYamlFromConsole(output: string): string {
 ## 📜 License
 
 This project is licensed under the Apache 2.0 License - see the [LICENSE](LICENSE) file for details.
+
+### Check offline
+
+Run `python -m pytest -q` for the local ingestion and mock CLI checks. JSONL events are objects, one per line; arrays, scalars, and malformed lines are skipped with line-number warnings. To preview a format without provider calls, run:
+
+```bash
+logpolicysmith generate --mock --format yaml --input tests/resources/sample_logs.jsonl
+```
+
+Mock mode renders a canned demonstration policy, not a policy inferred from your log contents.

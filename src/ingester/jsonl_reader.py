@@ -13,7 +13,11 @@ def read_vaultmind_logs(filepath: str) -> Iterator[Dict[str, Any]]:
                 if not clean_line:
                     continue
                 try:
-                    yield json.loads(clean_line)
+                    event = json.loads(clean_line)
+                    if not isinstance(event, dict):
+                        logger.warning("Skipping non-object JSON line %d in %s", line_num, filepath)
+                        continue
+                    yield event
                 except json.JSONDecodeError as e:
                     logger.warning(f"Skipping malformed JSON line {line_num} in {filepath}: {e}")
     except FileNotFoundError:
