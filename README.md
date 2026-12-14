@@ -4,6 +4,8 @@
 
 LogPolicySmith is an offline-first, cloud-extensible policy-as-code generator. It ingests execution logs from AI coding agents (such as VaultMind audit trails or standard JSONL logs), aggregates actions/anomalies, and automatically synthesizes security policies using local LLMs (Ollama) or cloud providers (NVIDIA NIM, DeepSeek, OpenAI).
 
+> **Get the standalone skill:** [LogPolicySmith Policy Generator on Gumroad - $15](https://ishaanova13.gumroad.com/l/logpolicysmith-policy-generator)
+
 ---
 
 ## ❓ Why LogPolicySmith?
